@@ -435,5 +435,12 @@
   'ai.tip': 'İpucu',
   'ai.better': 'Düzeltilmiş mektup',
   'ai.left': 'Bugün kalan kontrol: {n}',
-  'ai.note': 'Yapay zekâ hata yapabilir: emin değilsen öğretmenine sor.'
+  'ai.note': 'Yapay zekâ hata yapabilir: emin değilsen öğretmenine sor.',
+  'ai.sayh': 'Cevabını söyle — yapay zekâ kontrol etsin',
+  'ai.rec': 'Konuş',
+  'ai.stop': 'Dur',
+  'ai.norec': 'Bu tarayıcı konuşmayı tanımıyor. Cevabını yazarak gir.',
+  'ai.micerr': 'Mikrofona erişim yok. Tarayıcı ayarlarında bu site için mikrofona izin ver.',
+  'ai.saidph': 'Cevabın burada görünür. Metni düzeltebilir veya ekleme yapabilirsin.',
+  'ai.betters': 'Düzeltilmiş cevap'
 };

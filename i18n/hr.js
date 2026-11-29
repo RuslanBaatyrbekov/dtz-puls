@@ -439,5 +439,12 @@
   'ai.tip': 'Savjet',
   'ai.better': 'Ispravljeno pismo',
   'ai.left': 'Preostalo provjera danas: {n}',
-  'ai.note': 'AI može pogriješiti: ako niste sigurni, pitajte nastavnika.'
+  'ai.note': 'AI može pogriješiti: ako niste sigurni, pitajte nastavnika.',
+  'ai.sayh': 'Izgovori odgovor — AI će ga provjeriti',
+  'ai.rec': 'Govori',
+  'ai.stop': 'Stop',
+  'ai.norec': 'Ovaj preglednik ne prepoznaje govor. Napiši odgovor.',
+  'ai.micerr': 'Nema pristupa mikrofonu. Dopusti mikrofon za ovu stranicu u postavkama preglednika.',
+  'ai.saidph': 'Ovdje se pojavljuje tvoj odgovor. Tekst možeš ispraviti ili dopuniti.',
+  'ai.betters': 'Ispravljeni odgovor'
 };

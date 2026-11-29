@@ -246,7 +246,8 @@ var A = {
     setLvl(+el.dataset.v);
     render();
   },
-  aicheck: aiCheckWrite,
+  aicheck: aiCheck,
+  rec: recToggle,
   wpt: function (el) {
     var i = +el.dataset.i;
     T.chk.pts[i] = !T.chk.pts[i];
@@ -710,9 +711,10 @@ document.addEventListener('input', function (e) {
     return;
   }
   if (e.target.id === 'fillin' && T) T.val = e.target.value;
+  if (e.target.id === 'said' && T) T.said = e.target.value;
   if (e.target.id === 'wfree' && T) {
     T.free = e.target.value;
-    var wc = $('#wcount');
+    var wc = document.getElementById('wcount');
     if (wc) wc.textContent = t('write.words', { n: wordCount(T.free) });
   }
   if (e.target.dataset && e.target.dataset.g && T && T.vals) T.vals[e.target.dataset.g] = e.target.value;

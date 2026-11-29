@@ -440,5 +440,13 @@
   'ai.tip': 'Consejo',
   'ai.better': 'Carta corregida',
   'ai.left': 'Revisiones restantes hoy: {n}',
-  'ai.note': 'La IA puede equivocarse: si dudas, pregunta a tu profesor.'
+  'ai.note': 'La IA puede equivocarse: si dudas, pregunta a tu profesor.',
+  'ai.sayh': 'Di tu respuesta — la IA la revisará',
+  'ai.rec': 'Hablar',
+  'ai.stop': 'Parar',
+  'ai.norec': 'Este navegador no reconoce la voz. Escribe tu respuesta.',
+  'ai.micerr':
+    'No hay acceso al micrófono. Permite el micrófono para este sitio en los ajustes del navegador.',
+  'ai.saidph': 'Aquí aparece tu respuesta. Puedes corregir o completar el texto.',
+  'ai.betters': 'Respuesta corregida'
 };

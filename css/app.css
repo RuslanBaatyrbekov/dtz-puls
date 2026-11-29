@@ -2772,3 +2772,20 @@ details.trans summary {
 .aierr .right {
   color: var(--ok);
 }
+
+.recon {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+  animation: recpulse 1.2s ease-in-out infinite;
+}
+@keyframes recpulse {
+  50% {
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recon {
+    animation: none;
+  }
+}

@@ -245,6 +245,7 @@ function lvlBar(act) {
   );
 }
 function initTask(x) {
+  if (typeof recStop === 'function') recStop();
   T = { done: false, right: false };
   if (x.t === 'mc' || x.t === 'listen' || x.t === 'read') {
     T.opts = shuffle(
@@ -568,7 +569,8 @@ function vSpeak(x) {
     sayBtn(x.q, t('speak.hear')) +
     '<button class="btn small ghost" data-a="timer" id="tmr">⏱ ' +
     fmt(T.left) +
-    '</button></div>';
+    '</button></div>' +
+    vSpeakAi(x);
   if (!T.shown)
     h +=
       '<div class="foot"><button class="btn" data-a="model">' +
@@ -780,7 +782,7 @@ function vWriteFree(x) {
       })
       .join('') +
     '</div>';
-  h += vAi();
+  h += vAi(x);
   T.sel = x.b.map(function () {
     return 0;
   });

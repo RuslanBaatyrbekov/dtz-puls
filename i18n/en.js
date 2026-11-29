@@ -439,5 +439,12 @@
   'ai.tip': 'Tip',
   'ai.better': 'Corrected letter',
   'ai.left': 'Checks left today: {n}',
-  'ai.note': 'AI can make mistakes: if in doubt, ask your teacher.'
+  'ai.note': 'AI can make mistakes: if in doubt, ask your teacher.',
+  'ai.sayh': 'Say your answer — AI will check it',
+  'ai.rec': 'Speak',
+  'ai.stop': 'Stop',
+  'ai.norec': 'This browser cannot recognise speech. Type your answer instead.',
+  'ai.micerr': 'No access to the microphone. Allow the microphone for this site in the browser settings.',
+  'ai.saidph': 'Your answer appears here. You can correct or add to the text.',
+  'ai.betters': 'Corrected answer'
 };

@@ -448,5 +448,12 @@
   'ai.tip': 'Conseil',
   'ai.better': 'Lettre corrigée',
   'ai.left': 'Vérifications restantes aujourd’hui : {n}',
-  'ai.note': 'L’IA peut se tromper : en cas de doute, demandez à votre enseignant.'
+  'ai.note': 'L’IA peut se tromper : en cas de doute, demandez à votre enseignant.',
+  'ai.sayh': 'Dis ta réponse — l’IA la vérifiera',
+  'ai.rec': 'Parler',
+  'ai.stop': 'Stop',
+  'ai.norec': 'Ce navigateur ne reconnaît pas la voix. Écris ta réponse.',
+  'ai.micerr': 'Pas d’accès au micro. Autorise le micro pour ce site dans les réglages du navigateur.',
+  'ai.saidph': 'Ta réponse s’affiche ici. Tu peux corriger ou compléter le texte.',
+  'ai.betters': 'Réponse corrigée'
 };

@@ -1,11 +1,11 @@
-// Edge Function: checks a learner's Schreiben letter with an AI model (Cloudflare Workers AI).
-// Called by the app (Practice → Schreiben → level "Exam" → "Check with AI").
+// Edge Function: checks a learner's Schreiben letter or spoken Sprechen answer with an AI model
+// (Cloudflare Workers AI). Called by the app: Schreiben at level "Exam" and every Sprechen task.
 // Deploy: Edge Functions → Deploy a new function → name ai-check → paste → Deploy.
 // Settings: "Verify JWT with legacy secret" OFF (this function checks the user itself).
 // Secrets: CF_ACCOUNT_ID, CF_AI_TOKEN (Cloudflare → Workers AI → Use REST API) and the service key
 // (the same as the other functions). Table: ai.sql (daily limit per learner).
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const DAILY_LIMIT = 10; // checks per learner per day
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
@@ -49,6 +49,25 @@ const LANG: Record<string, string> = {
   hi: 'Hindi',
   fr: 'French'
 };
+
+const SPEAK = (lang: string, teil: number) =>
+  `You are a friendly, precise examiner for the oral part of the German exam "Deutsch-Test für Zuwanderer" (DTZ, levels A2–B1).
+The text is an automatic speech-to-text transcript of what the learner SAID (part ${teil}: ${
+    teil === 1
+      ? 'introducing yourself'
+      : teil === 2
+        ? 'describing a picture and talking about the topic'
+        : "planning something together with a partner; only the learner's own turns"
+  }).
+Ignore punctuation, capital letters and obvious speech-recognition slips; judge grammar, word order, word choice and content.
+Rules:
+- "points": for EACH listed point (in order) true if the answer covers it, otherwise false. Empty list if no points are given.
+- "errors": up to 8 real mistakes. "wrong" = the exact wrong part, "right" = the corrected German, "why" = a very short explanation in ${lang}.
+- "better": an improved version of the learner's answer in simple spoken B1 German, keeping the learner's ideas.
+- "tip": one short, concrete tip in ${lang} (e.g. what to add or which phrase to use).
+- "level": "B1", "A2" or "below A2".
+Answer with JSON only, no other text:
+{"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
 
 const SYSTEM = (lang: string) =>
   `You are a friendly, precise examiner for the German exam "Deutsch-Test für Zuwanderer" (DTZ, levels A2–B1).
@@ -97,7 +116,8 @@ Deno.serve(async req => {
   if (!who.ok) return json({ error: 'auth', v: VERSION }, 401);
   const me = await who.json();
 
-  let body: { sit?: string; points?: string[]; text?: string; lang?: string } = {};
+  let body: { kind?: string; teil?: number; sit?: string; points?: string[]; text?: string; lang?: string } =
+    {};
   try {
     body = await req.json();
   } catch {
@@ -105,7 +125,7 @@ Deno.serve(async req => {
   }
   const text = String(body.text || '').slice(0, 2000);
   const points = (Array.isArray(body.points) ? body.points : [])
-    .slice(0, 6)
+    .slice(0, 8)
     .map(p => String(p).slice(0, 200));
   const sit = String(body.sit || '').slice(0, 600);
   const lang = LANG[String(body.lang || '')] || 'English';
@@ -121,16 +141,17 @@ Deno.serve(async req => {
   if (used >= DAILY_LIMIT) return json({ error: 'limit', limit: DAILY_LIMIT, left: 0, v: VERSION }, 429);
 
   // 3. Ask the model
+  const speak = body.kind === 'speak';
   const user =
-    `Task situation: ${sit}\nTask points:\n` +
-    points.map((p, i) => `${i + 1}. ${p}`).join('\n') +
-    `\n\nLearner's letter:\n"""\n${text}\n"""`;
+    `Task: ${sit}\n${speak ? 'Points to cover' : 'Task points'}:\n` +
+    (points.length ? points.map((p, i) => `${i + 1}. ${p}`).join('\n') : '(none)') +
+    `\n\n${speak ? 'Transcript of what the learner said' : "Learner's letter"}:\n\"\"\"\n${text}\n\"\"\"`;
   const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/${MODEL}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       messages: [
-        { role: 'system', content: SYSTEM(lang) },
+        { role: 'system', content: speak ? SPEAK(lang, Number(body.teil) || 1) : SYSTEM(lang) },
         { role: 'user', content: user }
       ],
       max_tokens: 1200,
