@@ -2789,3 +2789,15 @@ details.trans summary {
     animation: none;
   }
 }
+
+.aihead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.aiscore {
+  font-weight: 800;
+  font-size: 18px;
+  color: #7c5cff;
+}

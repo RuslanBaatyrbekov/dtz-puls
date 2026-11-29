@@ -143,10 +143,12 @@ function vAi(x) {
     );
   var d = a.res,
     h =
-      '<div class="aibox"><div class="eyebrow">🤖 ' +
+      '<div class="aibox"><div class="aihead"><span class="eyebrow">🤖 ' +
       esc(t('ai.h')) +
+      '</span><span class="aiscore num">' +
+      (d.score != null ? esc(d.score) + '/10' : '') +
       (d.level ? ' · ' + esc(d.level) : '') +
-      '</div>';
+      '</span></div>';
   /* Sprechen: which of the task's points the answer covered */
   if (x && x.t === 'speak' && x.pts && x.pts.length)
     h +=
@@ -184,13 +186,16 @@ function vAi(x) {
       '</ul>'
     : '<p>✓ ' + esc(t('ai.noerr')) + '</p>';
   if (d.tip) h += '<p class="small" dir="auto"><b>' + esc(t('ai.tip')) + ':</b> ' + esc(d.tip) + '</p>';
+  /* improved version shown openly, with a listen button (as in the exam trainer) */
   if (d.better)
     h +=
-      '<details class="trans"><summary>' +
+      '<div class="eyebrow" style="margin-top:10px">' +
       esc(t(x && x.t === 'speak' ? 'ai.betters' : 'ai.better')) +
-      '</summary><div class="tx" lang="de" dir="ltr">' +
+      '</div><div class="tx" lang="de" dir="ltr">' +
       esc(d.better).replace(/\n/g, '<br>') +
-      '</div></details>';
+      '</div><div>' +
+      sayBtn(d.better, t('btn.listen')) +
+      '</div>';
   h +=
     '<p class="small muted" style="margin:8px 0 0">' +
     esc(t('ai.left', { n: d.left })) +

@@ -5,7 +5,7 @@
 // Secrets: CF_ACCOUNT_ID, CF_AI_TOKEN (Cloudflare → Workers AI → Use REST API) and the service key
 // (the same as the other functions). Table: ai.sql (daily limit per learner).
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const DAILY_LIMIT = 10; // checks per learner per day
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
@@ -65,9 +65,10 @@ Rules:
 - "errors": up to 8 real mistakes. "wrong" = the exact wrong part, "right" = the corrected German, "why" = a very short explanation in ${lang}.
 - "better": an improved version of the learner's answer in simple spoken B1 German, keeping the learner's ideas.
 - "tip": one short, concrete tip in ${lang} (e.g. what to add or which phrase to use).
+- "score": 0–10 as a DTZ examiner would give.
 - "level": "B1", "A2" or "below A2".
 Answer with JSON only, no other text:
-{"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
+{"score":0,"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
 
 const SYSTEM = (lang: string) =>
   `You are a friendly, precise examiner for the German exam "Deutsch-Test für Zuwanderer" (DTZ, levels A2–B1).
@@ -79,9 +80,10 @@ Rules:
   Do not invent mistakes; ignore style that is acceptable at B1.
 - "better": the whole letter corrected, in simple B1 German, keeping the learner's ideas.
 - "tip": one short, concrete tip in ${lang}.
+- "score": 0–10 as a DTZ examiner would give.
 - "level": "B1", "A2" or "below A2" for this letter.
 Answer with JSON only, no other text:
-{"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
+{"score":0,"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
 
 function parseJson(s: string): unknown {
   try {
@@ -170,6 +172,7 @@ Deno.serve(async req => {
     better?: string;
     tip?: string;
     level?: string;
+    score?: number;
   } | null;
   if (!res) return json({ error: 'ai', v: VERSION }, 502);
 
@@ -191,6 +194,7 @@ Deno.serve(async req => {
     better: String(res.better || ''),
     tip: String(res.tip || ''),
     level: String(res.level || ''),
+    score: Math.max(0, Math.min(10, Math.round(Number(res.score) || 0))),
     left: DAILY_LIMIT - used - 1,
     v: VERSION
   });
