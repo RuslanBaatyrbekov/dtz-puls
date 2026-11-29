@@ -429,5 +429,15 @@
   'write.c.len': 'At least 30 words',
   'write.model': 'Model letter',
   'write.c.self': 'Tick yourself what your letter has (compare with the model below):',
-  'diff.more': 'What changes on each level'
+  'diff.more': 'What changes on each level',
+  'ai.btn': 'Check with AI',
+  'ai.wait': 'AI is checking the letter…',
+  'ai.err': 'The check is not available right now. Try again later.',
+  'ai.limit': 'No checks left for today. You can check again tomorrow.',
+  'ai.h': 'AI check',
+  'ai.noerr': 'No mistakes found',
+  'ai.tip': 'Tip',
+  'ai.better': 'Corrected letter',
+  'ai.left': 'Checks left today: {n}',
+  'ai.note': 'AI can make mistakes: if in doubt, ask your teacher.'
 };

@@ -430,5 +430,15 @@
   'write.c.len': 'Al menos 30 palabras',
   'write.model': 'Carta modelo',
   'write.c.self': 'Marca tú qué tiene tu carta (compara con el modelo de abajo):',
-  'diff.more': 'Qué cambia en cada nivel'
+  'diff.more': 'Qué cambia en cada nivel',
+  'ai.btn': 'Revisar con IA',
+  'ai.wait': 'La IA está revisando la carta…',
+  'ai.err': 'La revisión no está disponible ahora. Inténtalo más tarde.',
+  'ai.limit': 'Hoy ya no quedan revisiones. Mañana puedes volver a revisar.',
+  'ai.h': 'Revisión de la IA',
+  'ai.noerr': 'No se encontraron errores',
+  'ai.tip': 'Consejo',
+  'ai.better': 'Carta corregida',
+  'ai.left': 'Revisiones restantes hoy: {n}',
+  'ai.note': 'La IA puede equivocarse: si dudas, pregunta a tu profesor.'
 };

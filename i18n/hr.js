@@ -429,5 +429,15 @@
   'write.c.len': 'Najmanje 30 riječi',
   'write.model': 'Uzorak pisma',
   'write.c.self': 'Sam označi što ima u tvom pismu (usporedi s uzorkom ispod):',
-  'diff.more': 'Što se mijenja na svakoj razini'
+  'diff.more': 'Što se mijenja na svakoj razini',
+  'ai.btn': 'Provjeri s AI-jem',
+  'ai.wait': 'AI provjerava pismo…',
+  'ai.err': 'Provjera trenutno nije dostupna. Pokušajte kasnije.',
+  'ai.limit': 'Za danas su provjere potrošene. Sutra opet možete.',
+  'ai.h': 'AI provjera',
+  'ai.noerr': 'Nema pronađenih grešaka',
+  'ai.tip': 'Savjet',
+  'ai.better': 'Ispravljeno pismo',
+  'ai.left': 'Preostalo provjera danas: {n}',
+  'ai.note': 'AI može pogriješiti: ako niste sigurni, pitajte nastavnika.'
 };

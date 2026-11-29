@@ -305,6 +305,7 @@ function initTask(x) {
     T.tries = {};
     T.ok = false;
     T.free = '';
+    T.ai = null;
     T.chk = null;
   }
 }
@@ -779,6 +780,7 @@ function vWriteFree(x) {
       })
       .join('') +
     '</div>';
+  h += vAi();
   T.sel = x.b.map(function () {
     return 0;
   });

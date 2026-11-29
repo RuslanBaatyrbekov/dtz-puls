@@ -438,5 +438,15 @@
   'write.c.len': 'Au moins 30 mots',
   'write.model': 'Lettre modèle',
   'write.c.self': 'Coche toi-même ce que contient ta lettre (compare avec le modèle ci-dessous) :',
-  'diff.more': 'Ce qui change à chaque niveau'
+  'diff.more': 'Ce qui change à chaque niveau',
+  'ai.btn': 'Vérifier avec l’IA',
+  'ai.wait': 'L’IA vérifie la lettre…',
+  'ai.err': 'La vérification n’est pas disponible pour le moment. Réessayez plus tard.',
+  'ai.limit': 'Plus de vérifications pour aujourd’hui. Vous pourrez recommencer demain.',
+  'ai.h': 'Vérification de l’IA',
+  'ai.noerr': 'Aucune erreur trouvée',
+  'ai.tip': 'Conseil',
+  'ai.better': 'Lettre corrigée',
+  'ai.left': 'Vérifications restantes aujourd’hui : {n}',
+  'ai.note': 'L’IA peut se tromper : en cas de doute, demandez à votre enseignant.'
 };

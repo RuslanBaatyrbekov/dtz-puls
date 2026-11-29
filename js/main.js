@@ -246,6 +246,7 @@ var A = {
     setLvl(+el.dataset.v);
     render();
   },
+  aicheck: aiCheckWrite,
   wpt: function (el) {
     var i = +el.dataset.i;
     T.chk.pts[i] = !T.chk.pts[i];

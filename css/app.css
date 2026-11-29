@@ -2744,3 +2744,31 @@ details.trans summary {
   margin: 2px 0 0;
   line-height: 1.45;
 }
+
+/* AI check of the letter */
+.aibox {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #7c5cff;
+  background: rgba(124, 92, 255, 0.08);
+}
+.aibtn {
+  background: #7c5cff;
+  border-color: #7c5cff;
+  color: #fff;
+}
+.aierr {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 8px;
+}
+.aierr .wrong {
+  text-decoration: line-through;
+  text-decoration-color: var(--bad);
+}
+.aierr .right {
+  color: var(--ok);
+}

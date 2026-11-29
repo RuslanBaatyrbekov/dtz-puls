@@ -425,5 +425,15 @@
   'write.c.len': 'En az 30 kelime',
   'write.model': 'Örnek mektup',
   'write.c.self': 'Mektubunda olanları kendin işaretle (aşağıdaki örnekle karşılaştır):',
-  'diff.more': 'Her seviyede ne değişir'
+  'diff.more': 'Her seviyede ne değişir',
+  'ai.btn': 'Yapay zekâ ile kontrol et',
+  'ai.wait': 'Yapay zekâ mektubu kontrol ediyor…',
+  'ai.err': 'Kontrol şu anda yapılamıyor. Daha sonra tekrar deneyin.',
+  'ai.limit': 'Bugünlük kontrol hakkın bitti. Yarın tekrar deneyebilirsin.',
+  'ai.h': 'Yapay zekâ kontrolü',
+  'ai.noerr': 'Hata bulunamadı',
+  'ai.tip': 'İpucu',
+  'ai.better': 'Düzeltilmiş mektup',
+  'ai.left': 'Bugün kalan kontrol: {n}',
+  'ai.note': 'Yapay zekâ hata yapabilir: emin değilsen öğretmenine sor.'
 };
