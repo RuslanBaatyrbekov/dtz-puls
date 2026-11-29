@@ -2801,3 +2801,66 @@ details.trans summary {
   font-size: 18px;
   color: #7c5cff;
 }
+
+/* Teil 3 dialog with the AI partner */
+.chat {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.msg {
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 88%;
+  line-height: 1.45;
+}
+.msg .who {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.msg.pt {
+  background: var(--card);
+  border: 1px solid var(--line);
+  justify-self: start;
+}
+.msg.me {
+  background: #7c5cff;
+  color: #fff;
+  justify-self: end;
+}
+.msg .say {
+  padding: 2px 8px;
+  min-height: 0;
+}
+
+.wphr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.wphr .chipbtn {
+  font-size: 13px;
+}
+
+.aihrow {
+  align-items: center;
+}
+.aichip {
+  border-color: #7c5cff;
+  color: #7c5cff;
+  font-weight: 600;
+}
+
+#said {
+  min-height: 90px;
+}
+.wphr {
+  justify-content: flex-start;
+}

@@ -423,7 +423,8 @@
     'Como en el examen: sin traducción ni pistas, el audio suena una vez (mensajes dos), escribes toda la carta tú solo.',
   'run.left': 'Escuchas restantes: {n}',
   'run.noplay': 'Como en el examen: ya no se puede escuchar. Elige una respuesta.',
-  'write.freehow': 'Escribe toda la carta tú solo: saludo, los tres puntos, despedida. Unas 30–40 palabras.',
+  'write.freehow':
+    'Escribe toda la carta tú solo: saludo, todos los puntos de la tarea, despedida. Unas 30–40 palabras.',
   'write.words': 'Palabras: {n}',
   'write.c.greet': 'Saludo (Liebe …, Lieber …, Sehr geehrte …)',
   'write.c.close': 'Despedida (Viele Grüße …)',
@@ -448,5 +449,20 @@
   'ai.micerr':
     'No hay acceso al micrófono. Permite el micrófono para este sitio en los ajustes del navegador.',
   'ai.saidph': 'Aquí aparece tu respuesta. Puedes corregir o completar el texto.',
-  'ai.betters': 'Respuesta corregida'
+  'ai.betters': 'Respuesta corregida',
+  'ai.dlgh': 'Diálogo con un compañero (IA)',
+  'ai.dlghow':
+    'La IA hace de segundo candidato del examen: propone, discrepa y pregunta. Responde con la voz o por escrito, hablad de todos los puntos y luego pulsa «Evaluar».',
+  'ai.dlgstart': 'Empezar la conversación',
+  'ai.me': 'Yo',
+  'ai.partner': 'Compañero',
+  'ai.thinking': 'El compañero está pensando…',
+  'ai.send': 'Enviar',
+  'ai.dlgeval': 'Evaluar el diálogo',
+  'ai.dlgnew': 'Empezar de nuevo',
+  'ai.dlgfirst': 'Di al menos una frase primero.',
+  'write.toexam': 'Reescribir con tus palabras (Examen)',
+  'write.toexamt': 'La carta está ahora en modo «Examen». ¡Reescríbela con tus palabras!',
+  'write.phrases': 'Frases listas — toca para insertar:',
+  'ai.hnew': 'Tareas nuevas de la IA:'
 };

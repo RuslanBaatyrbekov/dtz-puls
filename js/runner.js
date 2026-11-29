@@ -697,7 +697,13 @@ function vWrite(x) {
       sayBtn(full, t('btn.listen')) +
       '</div><p class="small">' +
       esc(t('write.after')) +
-      '</p><div class="foot"><button class="btn" data-a="next">' +
+      '</p>' +
+      (R.L.kind === 'practice'
+        ? '<div class="row"><button class="btn small aibtn" data-a="wtoexam">✍ ' +
+          esc(t('write.toexam')) +
+          '</button></div>'
+        : '') +
+      '<div class="foot"><button class="btn" data-a="next">' +
       esc(t('btn.next')) +
       '</button></div>';
   } else
@@ -708,6 +714,32 @@ function wLvlRow() {
   return R.L.kind === 'practice' ? lvlBar('wlvl') : '';
 }
 /* exam level: the learner writes the whole letter alone, then checks it against a list and a model */
+/* ready phrases to insert at the cursor: formal letters (Sie) and personal ones (du) */
+var W_PHRASES = {
+  f: [
+    'Sehr geehrte Damen und Herren,',
+    'ich schreibe Ihnen, weil ',
+    'Ich möchte mich über … informieren.',
+    'Könnten Sie mir bitte sagen, ',
+    'Ich hätte gern einen Termin.',
+    'Leider ',
+    'Vielen Dank im Voraus.',
+    'Ich freue mich auf Ihre Antwort.',
+    'Mit freundlichen Grüßen'
+  ],
+  i: [
+    'Liebe …,',
+    'Lieber …,',
+    'wie geht es dir? ',
+    'vielen Dank für deine Einladung. ',
+    'Leider kann ich nicht kommen, weil ',
+    'Hast du Lust, ',
+    'Ich schlage vor, dass ',
+    'Was meinst du? ',
+    'Ich freue mich auf deine Antwort.',
+    'Viele Grüße'
+  ]
+};
 function wordCount(s) {
   return (s.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length;
 }
@@ -738,7 +770,25 @@ function vWriteFree(x) {
         .join('') +
       '</ul></div><p class="small muted">' +
       esc(t('write.freehow')) +
-      '</p><textarea id="wfree" class="txt wfree" lang="de" dir="ltr" rows="10" spellcheck="false" aria-label="' +
+      '</p>' +
+      (T.ok
+        ? ''
+        : '<div class="eyebrow">' +
+          esc(t('write.phrases')) +
+          '</div><div class="chips wphr">' +
+          W_PHRASES[/^Sehr geehrte/.test(x.g) ? 'f' : 'i']
+            .map(function (p) {
+              return (
+                '<button class="chipbtn" data-a="wins" data-v="' +
+                esc(p) +
+                '" lang="de">' +
+                esc(p.trim()) +
+                '</button>'
+              );
+            })
+            .join('') +
+          '</div>') +
+      '<textarea id="wfree" class="txt wfree" lang="de" dir="ltr" rows="10" spellcheck="false" aria-label="' +
       esc(t('write.h')) +
       '"' +
       (T.ok ? ' disabled' : '') +

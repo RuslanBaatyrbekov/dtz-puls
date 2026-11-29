@@ -431,7 +431,7 @@
   'run.left': 'Écoutes restantes : {n}',
   'run.noplay': 'Comme à l’examen : plus d’écoute possible. Choisis une réponse.',
   'write.freehow':
-    'Écris toute la lettre toi-même : formule d’appel, les trois points, formule de fin. Environ 30–40 mots.',
+    'Écris toute la lettre toi-même : formule d’appel, tous les points de la tâche, formule de fin. Environ 30–40 mots.',
   'write.words': 'Mots : {n}',
   'write.c.greet': 'Formule d’appel (Liebe …, Lieber …, Sehr geehrte …)',
   'write.c.close': 'Formule de fin (Viele Grüße …)',
@@ -455,5 +455,20 @@
   'ai.norec': 'Ce navigateur ne reconnaît pas la voix. Écris ta réponse.',
   'ai.micerr': 'Pas d’accès au micro. Autorise le micro pour ce site dans les réglages du navigateur.',
   'ai.saidph': 'Ta réponse s’affiche ici. Tu peux corriger ou compléter le texte.',
-  'ai.betters': 'Réponse corrigée'
+  'ai.betters': 'Réponse corrigée',
+  'ai.dlgh': 'Dialogue avec un partenaire (IA)',
+  'ai.dlghow':
+    'L’IA joue le deuxième candidat de l’examen : elle propose, n’est pas d’accord, pose des questions. Réponds à voix haute ou par écrit, discutez de tous les points, puis appuie sur « Évaluer ».',
+  'ai.dlgstart': 'Commencer la conversation',
+  'ai.me': 'Moi',
+  'ai.partner': 'Partenaire',
+  'ai.thinking': 'Le partenaire réfléchit…',
+  'ai.send': 'Envoyer',
+  'ai.dlgeval': 'Évaluer le dialogue',
+  'ai.dlgnew': 'Recommencer',
+  'ai.dlgfirst': 'Dis d’abord au moins une phrase.',
+  'write.toexam': 'Réécrire avec tes mots (Examen)',
+  'write.toexamt': 'La lettre est maintenant en mode « Examen ». Réécris-la avec tes mots !',
+  'write.phrases': 'Phrases toutes faites — touche pour insérer :',
+  'ai.hnew': 'Nouveaux exercices de l’IA :'
 };

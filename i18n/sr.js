@@ -418,7 +418,7 @@
   'diff.d3': 'Kao na ispitu: bez prevoda reči i saveta, zvuk jednom (poruke dvaput), celo pismo pišeš sam.',
   'run.left': 'Preostalo slušanja: {n}',
   'run.noplay': 'Kao na ispitu: više ne može da se sluša. Izaberi odgovor.',
-  'write.freehow': 'Napiši celo pismo sam: obraćanje, sve tri tačke, pozdrav na kraju. Oko 30–40 reči.',
+  'write.freehow': 'Napiši celo pismo sam: obraćanje, sve tačke zadatka, pozdrav na kraju. Oko 30–40 reči.',
   'write.words': 'Reči: {n}',
   'write.c.greet': 'Obraćanje (Liebe …, Lieber …, Sehr geehrte …)',
   'write.c.close': 'Pozdrav na kraju (Viele Grüße …)',
@@ -442,5 +442,20 @@
   'ai.norec': 'Ovaj pregledač ne prepoznaje govor. Napiši odgovor.',
   'ai.micerr': 'Nema pristupa mikrofonu. Dozvoli mikrofon za ovaj sajt u podešavanjima pregledača.',
   'ai.saidph': 'Ovde se pojavljuje tvoj odgovor. Tekst možeš da ispraviš ili dopuniš.',
-  'ai.betters': 'Ispravljeni odgovor'
+  'ai.betters': 'Ispravljeni odgovor',
+  'ai.dlgh': 'Dijalog sa partnerom (AI)',
+  'ai.dlghow':
+    'AI glumi drugog kandidata na ispitu: predlaže, ne slaže se, postavlja pitanja. Odgovaraj glasom ili tekstom, razgovarajte o svim tačkama, zatim pritisni «Oceni».',
+  'ai.dlgstart': 'Započni razgovor',
+  'ai.me': 'Ja',
+  'ai.partner': 'Partner',
+  'ai.thinking': 'Partner razmišlja…',
+  'ai.send': 'Pošalji',
+  'ai.dlgeval': 'Oceni dijalog',
+  'ai.dlgnew': 'Ispočetka',
+  'ai.dlgfirst': 'Prvo reci bar jednu rečenicu.',
+  'write.toexam': 'Prepiši svojim rečima (Ispit)',
+  'write.toexamt': 'Pismo je prebačeno u režim «Ispit». Prepiši ga svojim rečima!',
+  'write.phrases': 'Gotove fraze — dodirni za umetanje:',
+  'ai.hnew': 'Novi zadaci od AI:'
 };

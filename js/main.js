@@ -247,7 +247,40 @@ var A = {
     render();
   },
   aicheck: aiCheck,
+  dstart: dlgStart,
+  aihoer: function (el) {
+    aiHoeren(el.dataset.v);
+  },
+  dsend: dlgSend,
   rec: recToggle,
+  wins: function (el) {
+    /* insert a ready phrase at the cursor without re-rendering (keeps the caret) */
+    var ta = document.getElementById('wfree');
+    if (!ta) return;
+    var v = el.dataset.v,
+      a = ta.selectionStart != null ? ta.selectionStart : ta.value.length,
+      b = ta.selectionEnd != null ? ta.selectionEnd : a,
+      before = ta.value.slice(0, a),
+      sep = before && !/\s$/.test(before) ? ' ' : '';
+    ta.value = before + sep + v + ta.value.slice(b);
+    var p = (before + sep + v).length;
+    ta.focus();
+    try {
+      ta.setSelectionRange(p, p);
+    } catch (e) {}
+    T.free = ta.value;
+    var wc = document.getElementById('wcount');
+    if (wc) wc.textContent = t('write.words', { n: wordCount(T.free) });
+  },
+  wtoexam: function () {
+    var x = R.q[R.pos].t,
+      full = assemble(x);
+    setLvl(3);
+    initTask(x);
+    T.free = full;
+    render();
+    toast(t('write.toexamt'));
+  },
   wpt: function (el) {
     var i = +el.dataset.i;
     T.chk.pts[i] = !T.chk.pts[i];

@@ -418,7 +418,8 @@
     'Sınavdaki gibi: kelime çevirisi ve ipucu yok, ses 1 kez (mesajlar 2 kez), mektubu tamamen kendin yazarsın.',
   'run.left': 'Kalan dinleme: {n}',
   'run.noplay': 'Sınavdaki gibi: artık dinlenemez. Bir cevap seç.',
-  'write.freehow': 'Mektubu tamamen kendin yaz: hitap, üç nokta, kapanış. Yaklaşık 30–40 kelime.',
+  'write.freehow':
+    'Mektubu tamamen kendin yaz: hitap, görevin tüm noktaları, kapanış. Yaklaşık 30–40 kelime.',
   'write.words': 'Kelime: {n}',
   'write.c.greet': 'Hitap (Liebe …, Lieber …, Sehr geehrte …)',
   'write.c.close': 'Kapanış (Viele Grüße …)',
@@ -442,5 +443,20 @@
   'ai.norec': 'Bu tarayıcı konuşmayı tanımıyor. Cevabını yazarak gir.',
   'ai.micerr': 'Mikrofona erişim yok. Tarayıcı ayarlarında bu site için mikrofona izin ver.',
   'ai.saidph': 'Cevabın burada görünür. Metni düzeltebilir veya ekleme yapabilirsin.',
-  'ai.betters': 'Düzeltilmiş cevap'
+  'ai.betters': 'Düzeltilmiş cevap',
+  'ai.dlgh': 'Partnerle diyalog (yapay zekâ)',
+  'ai.dlghow':
+    'Yapay zekâ sınavdaki ikinci kişiyi oynar: önerir, itiraz eder, soru sorar. Sesle ya da yazarak cevap ver, tüm noktaları konuşun, sonra «Değerlendir»e bas.',
+  'ai.dlgstart': 'Konuşmayı başlat',
+  'ai.me': 'Ben',
+  'ai.partner': 'Partner',
+  'ai.thinking': 'Partner düşünüyor…',
+  'ai.send': 'Gönder',
+  'ai.dlgeval': 'Diyaloğu değerlendir',
+  'ai.dlgnew': 'Baştan',
+  'ai.dlgfirst': 'Önce en az bir cümle söyle.',
+  'write.toexam': 'Kendi cümlelerinle yeniden yaz (Sınav)',
+  'write.toexamt': 'Mektup «Sınav» moduna taşındı. Kendi cümlelerinle yeniden yaz!',
+  'write.phrases': 'Hazır ifadeler — eklemek için dokun:',
+  'ai.hnew': 'Yapay zekâdan yeni görevler:'
 };

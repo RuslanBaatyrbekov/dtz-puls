@@ -20,15 +20,28 @@ function aiErrCode(r) {
 function aiCheck() {
   var x = R.q[R.pos].t,
     speak = x.t === 'speak',
+    dialog = speak && x.teil === 3,
     text = speak ? T.said : T.free;
+  if (dialog)
+    text = (T.dlg || [])
+      .filter(function (m) {
+        return m.role === 'user';
+      })
+      .map(function (m) {
+        return m.content;
+      })
+      .join(' ');
   if (!SB || !ME || !SB.functions || (T.ai && T.ai.busy)) return;
-  if (!text || text.trim().split(/\s+/).length < 5) return toast(t('toast.empty'));
+  if (!text || text.trim().split(/\s+/).length < (dialog ? 2 : 5))
+    return toast(t(dialog ? 'ai.dlgfirst' : 'toast.empty'));
   recStop();
   T.ai = { busy: true };
   render();
-  var body = speak
-    ? { kind: 'speak', teil: x.teil, sit: x.q, points: x.pts || [], text: text, lang: S.lang || LANG }
-    : { kind: 'write', sit: x.sit, points: x.p, text: text, lang: S.lang || LANG };
+  var body = dialog
+    ? { kind: 'dialog', sit: x.q, points: x.pts || [], msgs: T.dlg, lang: S.lang || LANG }
+    : speak
+      ? { kind: 'speak', teil: x.teil, sit: x.q, points: x.pts || [], text: text, lang: S.lang || LANG }
+      : { kind: 'write', sit: x.sit, points: x.p, text: text, lang: S.lang || LANG };
   SB.functions.invoke('ai-check', { body: body }).then(
     function (r) {
       var d = r && r.data;
@@ -97,6 +110,7 @@ function recToggle() {
   render();
 }
 function vSpeakAi(x) {
+  if (x.teil === 3) return vDialog(x);
   var h = '<div class="aibox"><div class="eyebrow">🎤 ' + esc(t('ai.sayh')) + '</div>';
   if (recApi())
     h +=
@@ -203,4 +217,229 @@ function vAi(x) {
     esc(t('ai.note')) +
     '</p></div>';
   return h;
+}
+
+/* Sprechen Teil 3: a dialog with an AI partner who speaks its turns aloud; at the end the learner's turns are evaluated. */
+function aiPartner() {
+  var x = R.q[R.pos].t;
+  if (!SB || !ME || !SB.functions) return;
+  T.dbusy = true;
+  T.derr = '';
+  render();
+  SB.functions
+    .invoke('ai-check', {
+      body: { kind: 'partner', sit: x.q, points: x.pts || [], msgs: T.dlg, lang: S.lang || LANG }
+    })
+    .then(
+      function (r) {
+        var d = r && r.data;
+        T.dbusy = false;
+        if (d && d.ok && d.reply) {
+          T.dlg.push({ role: 'assistant', content: d.reply });
+          render();
+          try {
+            say(document.createElement('i'), d.reply, 1);
+          } catch (e) {}
+          return;
+        }
+        return aiErrCode(r).then(function (code) {
+          T.derr = code;
+          render();
+        });
+      },
+      function () {
+        T.dbusy = false;
+        T.derr = 'ai';
+        render();
+      }
+    );
+}
+function dlgStart() {
+  T.dlg = [];
+  aiPartner();
+}
+function dlgSend() {
+  var txt = (T.said || '').trim();
+  if (!txt) return toast(t('toast.empty'));
+  recStop();
+  if (!T.dlg) T.dlg = [];
+  T.dlg.push({ role: 'user', content: txt });
+  T.said = '';
+  T.ai = null;
+  aiPartner();
+}
+function vDialog(x) {
+  var d = T.dlg || [],
+    h = '<div class="aibox"><div class="eyebrow">🤝 ' + esc(t('ai.dlgh')) + '</div>';
+  if (!d.length && !T.dbusy)
+    return (
+      h +
+      '<p class="small muted" style="margin:4px 0 8px">' +
+      esc(t('ai.dlghow')) +
+      '</p><button class="btn aibtn" data-a="dstart">▶ ' +
+      esc(t('ai.dlgstart')) +
+      '</button>' +
+      (T.derr
+        ? '<p class="small" role="status">' + esc(T.derr === 'limit' ? t('ai.limit') : t('ai.err')) + '</p>'
+        : '') +
+      '</div>'
+    );
+  h +=
+    '<div class="chat" aria-live="polite">' +
+    d
+      .map(function (m) {
+        var me = m.role === 'user';
+        return (
+          '<div class="msg ' +
+          (me ? 'me' : 'pt') +
+          '"><span class="who">' +
+          esc(me ? t('ai.me') : t('ai.partner')) +
+          '</span><span lang="de" dir="ltr">' +
+          esc(m.content) +
+          '</span>' +
+          (me ? '' : ' ' + sayBtn(m.content, '🔊')) +
+          '</div>'
+        );
+      })
+      .join('') +
+    (T.dbusy
+      ? '<div class="msg pt"><span class="small muted">⏳ ' + esc(t('ai.thinking')) + '</span></div>'
+      : '') +
+    '</div>';
+  if (T.derr)
+    h += '<p class="small" role="status">' + esc(T.derr === 'limit' ? t('ai.limit') : t('ai.err')) + '</p>';
+  if (recApi())
+    h +=
+      '<div class="row"><button class="btn small' +
+      (REC ? ' recon' : '') +
+      '" data-a="rec" aria-pressed="' +
+      !!REC +
+      '">' +
+      (REC ? '⏹ ' + esc(t('ai.stop')) : '🎤 ' + esc(t('ai.rec'))) +
+      '</button></div>';
+  else h += '<p class="small muted">' + esc(t('ai.norec')) + '</p>';
+  if (T.recErr === 'mic') h += '<p class="small" role="status">' + esc(t('ai.micerr')) + '</p>';
+  h +=
+    '<textarea id="said" class="txt wfree" lang="de" dir="ltr" rows="3" spellcheck="false" placeholder="' +
+    esc(t('ai.saidph')) +
+    '" aria-label="' +
+    esc(t('ai.me')) +
+    '">' +
+    esc(T.said || '') +
+    '</textarea><div class="row" style="margin-top:6px"><button class="btn small" data-a="dsend"' +
+    (T.dbusy ? ' disabled' : '') +
+    '>➤ ' +
+    esc(t('ai.send')) +
+    '</button>' +
+    (d.some(function (m) {
+      return m.role === 'user';
+    })
+      ? '<button class="btn small aibtn" data-a="aicheck"' +
+        (T.dbusy ? ' disabled' : '') +
+        '>🤖 ' +
+        esc(t('ai.dlgeval')) +
+        '</button>'
+      : '') +
+    '<button class="btn small ghost" data-a="dstart">↺ ' +
+    esc(t('ai.dlgnew')) +
+    '</button></div></div>';
+  return h + (T.ai ? vAi(x) : '');
+}
+
+/* Hören: three new listening tasks written by the AI for the chosen part */
+var AIH_BUSY = '';
+function aiHoerenRow() {
+  if (!ME) return '';
+  return (
+    '<div class="secparts aihrow"><span class="small" style="font-weight:700;color:#7c5cff">🤖 ' +
+    esc(t('ai.hnew')) +
+    '</span>' +
+    ['ann', 'phone', 'radio', 'talk']
+      .map(function (p) {
+        return (
+          '<button class="chip aichip" data-a="aihoer" data-v="' +
+          p +
+          '"' +
+          (AIH_BUSY ? ' disabled' : '') +
+          '>' +
+          (AIH_BUSY === p ? '⏳ ' : '') +
+          esc(t('part.' + p)) +
+          '</button>'
+        );
+      })
+      .join('') +
+    '</div>'
+  );
+}
+/* same idea as the course build: which hint fits the task (key words heard, trap, or paraphrase) */
+function aiHeard(opt, text) {
+  var stop =
+      ' im in am an der die das den dem des ein eine einen einem einer mit um zu zum zur für von vom bei auf aus nach ab bis und oder es er sie man uhr ',
+    ws = (opt.toLowerCase().match(/[a-zäöüß0-9]+/g) || []).filter(function (w) {
+      return stop.indexOf(' ' + w + ' ') < 0;
+    }),
+    tx = text.toLowerCase();
+  return (
+    ws.length > 0 &&
+    ws.every(function (w) {
+      return tx.indexOf(w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w) >= 0;
+    })
+  );
+}
+function aiHoeren(part) {
+  if (!SB || !ME || !SB.functions || AIH_BUSY) return;
+  AIH_BUSY = part;
+  render();
+  SB.functions.invoke('ai-check', { body: { kind: 'hoeren', part: part, lang: S.lang || LANG } }).then(
+    function (r) {
+      var d = r && r.data;
+      AIH_BUSY = '';
+      if (d && d.ok && d.tasks && d.tasks.length) {
+        delete S.seen._ai;
+        delete S.missed._ai;
+        var tasks = d.tasks.map(function (x, i) {
+          var trap = x.o.some(function (o, j) {
+              return j !== x.a && aiHeard(o, x.text);
+            }),
+            key = aiHeard(x.o[x.a], x.text);
+          return {
+            id: 'ai' + i,
+            _k: '_ai',
+            _s: 'hoeren',
+            t: 'listen',
+            k: x.k,
+            text: x.text,
+            q: x.q,
+            o: x.o,
+            a: x.a,
+            r: [trap ? 'hoer_trap' : key ? 'hoer_key' : 'hoer_para'],
+            ai: 1
+          };
+        });
+        startRun(
+          {
+            id: 'prac-hoeren-ai',
+            title: t('sec.hoeren') + ' · 🤖 ' + t('part.' + part),
+            kind: 'practice',
+            sec: 'hoeren',
+            part: part
+          },
+          tasks.map(function (x) {
+            return { k: 'task', t: x, first: true };
+          }),
+          false
+        );
+        return;
+      }
+      render();
+      return aiErrCode(r).then(function (code) {
+        toast(code === 'limit' ? t('ai.limit') : t('ai.err'));
+      });
+    },
+    function () {
+      AIH_BUSY = '';
+      render();
+      toast(t('ai.err'));
+    }
+  );
 }

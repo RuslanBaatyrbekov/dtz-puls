@@ -422,7 +422,7 @@
     'Like the exam: no word translations or hints, audio plays once (messages twice), you write the whole letter yourself.',
   'run.left': 'Plays left: {n}',
   'run.noplay': 'Like in the exam: no more listening. Choose an answer.',
-  'write.freehow': 'Write the whole letter yourself: greeting, all three points, closing. About 30–40 words.',
+  'write.freehow': 'Write the whole letter yourself: greeting, all task points, closing. About 30–40 words.',
   'write.words': 'Words: {n}',
   'write.c.greet': 'Greeting (Liebe …, Lieber …, Sehr geehrte …)',
   'write.c.close': 'Closing (Viele Grüße …)',
@@ -446,5 +446,20 @@
   'ai.norec': 'This browser cannot recognise speech. Type your answer instead.',
   'ai.micerr': 'No access to the microphone. Allow the microphone for this site in the browser settings.',
   'ai.saidph': 'Your answer appears here. You can correct or add to the text.',
-  'ai.betters': 'Corrected answer'
+  'ai.betters': 'Corrected answer',
+  'ai.dlgh': 'Dialog with a partner (AI)',
+  'ai.dlghow':
+    'The AI plays the other exam candidate: it suggests, disagrees and asks questions. Answer by voice or text, discuss all points, then tap “Evaluate”.',
+  'ai.dlgstart': 'Start the conversation',
+  'ai.me': 'Me',
+  'ai.partner': 'Partner',
+  'ai.thinking': 'Partner is thinking…',
+  'ai.send': 'Send',
+  'ai.dlgeval': 'Evaluate the dialog',
+  'ai.dlgnew': 'Start over',
+  'ai.dlgfirst': 'Say at least one turn first.',
+  'write.toexam': 'Rewrite in your own words (Exam)',
+  'write.toexamt': 'The letter is now in “Exam” mode. Rewrite it in your own words!',
+  'write.phrases': 'Ready phrases — tap to insert:',
+  'ai.hnew': 'New tasks from AI:'
 };

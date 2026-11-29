@@ -73,7 +73,8 @@ function vPractice() {
         ? '<br><span style="color:var(--bad)">' + esc(t('prac.miss', { n: st.miss })) + '</span>'
         : '') +
       '</span></button>' +
-      pracPartsRow(sec);
+      pracPartsRow(sec) +
+      (sec === 'hoeren' ? aiHoerenRow() : '');
   });
   h +=
     '</div><section class="card"><h3>' +
