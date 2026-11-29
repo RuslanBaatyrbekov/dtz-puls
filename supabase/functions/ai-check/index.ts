@@ -9,10 +9,27 @@
 // Secrets: CF_ACCOUNT_ID, CF_AI_TOKEN (Cloudflare → Workers AI → Use REST API) and the service key
 // (the same as the other functions). Table: ai.sql (daily limit per learner).
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 // per learner per day: checks (letter, spoken answer, dialog), partner replies, generated Hören sets
 const LIMITS: Record<string, number> = { check: 10, partner: 40, hoeren: 10 };
-const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+// Models in order of preference; the next one is tried if a model fails or answers unusable JSON.
+// Set the secret CF_AI_MODEL to try another Workers AI model first.
+const MODELS = [
+  Deno.env.get('CF_AI_MODEL') || '@cf/google/gemma-4-26b-a4b-it',
+  '@cf/mistralai/mistral-small-3.1-24b-instruct',
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+].filter((m, i, a) => a.indexOf(m) === i);
+
+// Shared rules for explanations and scores, so feedback is concrete and fair.
+const WHY = (lang: string) =>
+  `"why" = the concrete rule in ${lang}, 4–14 words, grammatically correct ${lang}, e.g. which case, which preposition,
+which word order and why. Never write vague words like "unclear", "typo" or "unclear sentence".`;
+const SCORE = `"score": 0–10 like a fair DTZ examiner: task fulfilment and understandable communication count most,
+small grammar mistakes cost little. "level": exactly one of "B1", "A2", "A1".`;
+const ASR = `The text is an automatic speech-recognition transcript of a non-native speaker. Recognition often mishears words:
+a word that sounds like a fitting German word (e.g. "fear Personen" = "vier/viele Personen", "Veinahtsbaum" = "Weihnachtsbaum",
+English look-alikes like "of" = "auf/voll") is a RECOGNITION slip: silently read it as the intended word, do NOT list it as a mistake
+and do not lower the score for it. Also ignore punctuation and capital letters.`;
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -64,14 +81,14 @@ The text is an automatic speech-to-text transcript of what the learner SAID (par
         ? 'describing a picture and talking about the topic'
         : "planning something together with a partner; only the learner's own turns"
   }).
-Ignore punctuation, capital letters and obvious speech-recognition slips; judge grammar, word order, word choice and content.
+${ASR}
+Judge grammar, word order, word choice and content.
 Rules:
 - "points": for EACH listed point (in order) true if the answer covers it, otherwise false. Empty list if no points are given.
-- "errors": up to 8 real mistakes. "wrong" = the exact wrong part, "right" = the corrected German, "why" = a very short explanation in ${lang}.
+- "errors": up to 8 real mistakes. "wrong" = the exact wrong part, "right" = the corrected German, ${WHY(lang)}
 - "better": an improved version of the learner's answer in simple spoken B1 German, keeping the learner's ideas.
 - "tip": one short, concrete tip in ${lang} (e.g. what to add or which phrase to use).
-- "score": 0–10 as a DTZ examiner would give.
-- "level": "B1", "A2" or "below A2".
+- ${SCORE}
 Answer with JSON only, no other text:
 {"score":0,"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
 
@@ -88,14 +105,13 @@ const DIALOG = (lang: string, task: string, points: string[]) =>
 Task: ${task}. Points: ${points.join(', ')}.
 You get a dialog between the LEARNER and a PARTNER. Judge ONLY the learner's turns: did the learner make suggestions,
 react to the partner, agree/disagree with reasons, ask questions, and help to reach a plan? The learner's turns are
-speech-to-text transcripts: ignore punctuation, capital letters and obvious recognition slips.
+speech-to-text transcripts. ${ASR}
 Rules:
 - "points": for EACH point (in order) true if it was discussed and agreed in the dialog, otherwise false.
-- "errors": up to 8 real mistakes in the learner's turns. "wrong" = exact wrong part, "right" = corrected German, "why" = very short explanation in ${lang}.
+- "errors": up to 8 real mistakes in the learner's turns. "wrong" = exact wrong part, "right" = corrected German, ${WHY(lang)}
 - "better": 3–5 good phrases the learner could have used in this dialog (German, one per line).
 - "tip": one short, concrete tip in ${lang}.
-- "score": 0–10 as a DTZ examiner would give for the learner's part.
-- "level": "B1", "A2" or "below A2".
+- ${SCORE} (only the learner's part)
 Answer with JSON only, no other text:
 {"score":0,"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
 
@@ -123,12 +139,11 @@ A learner wrote a short letter or e-mail for the writing task. Check it like an 
 Rules:
 - "points": for EACH task point (in the given order) true if the letter really covers it, otherwise false.
 - "errors": up to 8 real mistakes (grammar, word order, spelling, wrong word, missing greeting/closing).
-  "wrong" = the exact wrong part from the letter, "right" = the corrected German, "why" = a very short explanation in ${lang}.
+  "wrong" = the exact wrong part from the letter, "right" = the corrected German, ${WHY(lang)}
   Do not invent mistakes; ignore style that is acceptable at B1.
 - "better": the whole letter corrected, in simple B1 German, keeping the learner's ideas.
 - "tip": one short, concrete tip in ${lang}.
-- "score": 0–10 as a DTZ examiner would give.
-- "level": "B1", "A2" or "below A2" for this letter.
+- ${SCORE}
 Answer with JSON only, no other text:
 {"score":0,"points":[true,false],"errors":[{"wrong":"","right":"","why":""}],"better":"","tip":"","level":""}`;
 
@@ -217,12 +232,12 @@ Deno.serve(async req => {
 
   // 3. Ask the model
   let messages: { role: string; content: string }[];
-  let maxTokens = 1200,
+  let maxTokens = 2000,
     temperature = 0.2;
   if (kind === 'partner') {
     messages = [{ role: 'system', content: PARTNER(sit, points) }, ...msgs];
     if (!msgs.length) messages.push({ role: 'user', content: '(Beginne das Gespräch mit einem Vorschlag.)' });
-    maxTokens = 150;
+    maxTokens = 400;
     temperature = 0.7;
   } else if (kind === 'dialog') {
     const dlg = msgs.map(m => (m.role === 'user' ? 'LEARNER: ' : 'PARTNER: ') + m.content).join('\n');
@@ -235,7 +250,7 @@ Deno.serve(async req => {
       { role: 'system', content: HOEREN(String(body.part || 'ann')) },
       { role: 'user', content: 'Write the 3 tasks now.' }
     ];
-    maxTokens = 1500;
+    maxTokens = 2500;
     temperature = 0.9;
   } else {
     const speak = kind === 'speak';
@@ -248,17 +263,40 @@ Deno.serve(async req => {
       { role: 'user', content: user }
     ];
   }
-  const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/${MODEL}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages, max_tokens: maxTokens, temperature })
-  });
-  const out = await ai.json().catch(() => null);
-  if (!ai.ok || !out?.success) {
-    console.log(VERSION, kind, 'ai error', ai.status, JSON.stringify(out?.errors || out).slice(0, 300));
-    return json({ error: ai.status === 429 ? 'quota' : 'ai', v: VERSION }, 502);
+  let raw: unknown = null,
+    usedModel = '';
+  for (const model of MODELS) {
+    const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/${model}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages, max_tokens: maxTokens, temperature })
+    });
+    const out = await ai.json().catch(() => null);
+    if (!ai.ok || !out?.success) {
+      console.log(
+        VERSION,
+        kind,
+        model,
+        'ai error',
+        ai.status,
+        JSON.stringify(out?.errors || out).slice(0, 300)
+      );
+      if (ai.status === 429) return json({ error: 'quota', v: VERSION }, 502);
+      continue;
+    }
+    // Workers AI answers either {response} or an OpenAI-style {choices:[{message:{content}}]}
+    const r = out.result || {};
+    const text = r.response ?? r.choices?.[0]?.message?.content ?? r.output_text ?? null;
+    if (text == null || text === '') continue;
+    if (kind !== 'partner' && typeof text === 'string' && !parseJson(text)) {
+      console.log(VERSION, kind, model, 'bad json', text.slice(0, 200));
+      continue;
+    }
+    raw = text;
+    usedModel = model;
+    break;
   }
-  const raw = out.result?.response;
+  if (raw == null) return json({ error: 'ai', v: VERSION }, 502);
 
   // 4. Shape the answer
   let result: Record<string, unknown>;
@@ -322,6 +360,6 @@ Deno.serve(async req => {
     headers: { ...H, Prefer: 'resolution=merge-duplicates' },
     body: JSON.stringify({ user_id: me.id, day, kind: bucket, n: used + 1 })
   });
-  console.log(VERSION, kind, me.email, 'used', used + 1);
+  console.log(VERSION, kind, usedModel, me.email, 'used', used + 1);
   return json({ ok: true, ...result, left: limit - used - 1, v: VERSION });
 });
