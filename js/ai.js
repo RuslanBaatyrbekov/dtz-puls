@@ -120,7 +120,7 @@ function recToggle() {
 }
 function vSpeakAi(x) {
   if (x.teil === 3) return vDialog(x);
-  var h = '<div class="aibox"><div class="eyebrow">🎤 ' + esc(t('ai.sayh')) + '</div>';
+  var h = '<div class="aibox"><div class="eyebrow">' + esc(t('ai.sayh')) + '</div>';
   if (recApi())
     h +=
       '<div class="row"><button class="btn small' +
