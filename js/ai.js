@@ -38,9 +38,17 @@ function aiCheck() {
   T.ai = { busy: true };
   render();
   var body = dialog
-    ? { kind: 'dialog', sit: x.q, points: x.pts || [], msgs: T.dlg, lang: S.lang || LANG }
+    ? { kind: 'dialog', sit: x.q, points: x.pts || [], msgs: T.dlg, voice: !!T.voice, lang: S.lang || LANG }
     : speak
-      ? { kind: 'speak', teil: x.teil, sit: x.q, points: x.pts || [], text: text, lang: S.lang || LANG }
+      ? {
+          kind: 'speak',
+          voice: !!T.voice,
+          teil: x.teil,
+          sit: x.q,
+          points: x.pts || [],
+          text: text,
+          lang: S.lang || LANG
+        }
       : { kind: 'write', sit: x.sit, points: x.p, text: text, lang: S.lang || LANG };
   SB.functions.invoke('ai-check', { body: body }).then(
     function (r) {
@@ -90,6 +98,7 @@ function recToggle() {
     var txt = '';
     for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + ' ';
     T.said = (base + txt).replace(/\s+/g, ' ').trim();
+    T.voice = true; // speech recognition was used: the check forgives its slips
     var ta = document.getElementById('said');
     if (ta) ta.value = T.said;
   };

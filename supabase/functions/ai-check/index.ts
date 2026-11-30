@@ -9,7 +9,7 @@
 // Secrets: CF_ACCOUNT_ID, CF_AI_TOKEN (Cloudflare → Workers AI → Use REST API) and the service key
 // (the same as the other functions). Table: ai.sql (daily limit per learner).
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 // per learner per day: checks (letter, spoken answer, dialog), partner replies, generated Hören sets
 const LIMITS: Record<string, number> = { check: 10, partner: 40, hoeren: 10 };
 // Models in order of preference; the next one is tried if a model fails or answers unusable JSON.
@@ -30,6 +30,9 @@ const ASR = `The text is an automatic speech-recognition transcript of a non-nat
 a word that sounds like a fitting German word (e.g. "fear Personen" = "vier/viele Personen", "Veinahtsbaum" = "Weihnachtsbaum",
 English look-alikes like "of" = "auf/voll") is a RECOGNITION slip: silently read it as the intended word, do NOT list it as a mistake
 and do not lower the score for it. Also ignore punctuation and capital letters.`;
+// The learner typed the answer: spelling counts.
+const TYPED = `The learner TYPED this text. Spelling mistakes are real mistakes: list them and explain the correct spelling.`;
+const INPUT = (voice: boolean) => (voice ? ASR : TYPED);
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -72,16 +75,16 @@ const LANG: Record<string, string> = {
   fr: 'French'
 };
 
-const SPEAK = (lang: string, teil: number) =>
+const SPEAK = (lang: string, teil: number, voice: boolean) =>
   `You are a friendly, precise examiner for the oral part of the German exam "Deutsch-Test für Zuwanderer" (DTZ, levels A2–B1).
-The text is an automatic speech-to-text transcript of what the learner SAID (part ${teil}: ${
+The text is the learner's spoken answer (part ${teil}: ${
     teil === 1
       ? 'introducing yourself'
       : teil === 2
         ? 'describing a picture and talking about the topic'
         : "planning something together with a partner; only the learner's own turns"
   }).
-${ASR}
+${INPUT(voice)}
 Judge grammar, word order, word choice and content.
 Rules:
 - "points": for EACH listed point (in order) true if the answer covers it, otherwise false. Empty list if no points are given.
@@ -100,12 +103,12 @@ Speak simple, natural spoken German (A2–B1). Answer with ONE short turn of 1�
 React to what the learner said, make your own suggestions, sometimes politely disagree and give a reason, ask a question back,
 and move on to a point that has not been discussed yet. When all points are agreed, sum up the plan in one sentence.`;
 
-const DIALOG = (lang: string, task: string, points: string[]) =>
+const DIALOG = (lang: string, task: string, points: string[], voice: boolean) =>
   `You are a friendly, precise examiner for the oral German exam DTZ, part 3 ("gemeinsam etwas planen").
 Task: ${task}. Points: ${points.join(', ')}.
 You get a dialog between the LEARNER and a PARTNER. Judge ONLY the learner's turns: did the learner make suggestions,
-react to the partner, agree/disagree with reasons, ask questions, and help to reach a plan? The learner's turns are
-speech-to-text transcripts. ${ASR}
+react to the partner, agree/disagree with reasons, ask questions, and help to reach a plan?
+${INPUT(voice)}
 Rules:
 - "points": for EACH point (in order) true if it was discussed and agreed in the dialog, otherwise false.
 - "errors": up to 8 real mistakes in the learner's turns. "wrong" = exact wrong part, "right" = corrected German, ${WHY(lang)}
@@ -189,6 +192,7 @@ Deno.serve(async req => {
     lang?: string;
     msgs?: { role?: string; content?: string }[];
     part?: string;
+    voice?: boolean;
   } = {};
   try {
     body = await req.json();
@@ -242,7 +246,7 @@ Deno.serve(async req => {
   } else if (kind === 'dialog') {
     const dlg = msgs.map(m => (m.role === 'user' ? 'LEARNER: ' : 'PARTNER: ') + m.content).join('\n');
     messages = [
-      { role: 'system', content: DIALOG(lang, sit, points) },
+      { role: 'system', content: DIALOG(lang, sit, points, !!body.voice) },
       { role: 'user', content: `Dialog:\n"""\n${dlg}\n"""` }
     ];
   } else if (kind === 'hoeren') {
@@ -259,7 +263,7 @@ Deno.serve(async req => {
       (points.length ? points.map((p, i) => `${i + 1}. ${p}`).join('\n') : '(none)') +
       `\n\n${speak ? 'Transcript of what the learner said' : "Learner's letter"}:\n"""\n${text}\n"""`;
     messages = [
-      { role: 'system', content: speak ? SPEAK(lang, Number(body.teil) || 1) : SYSTEM(lang) },
+      { role: 'system', content: speak ? SPEAK(lang, Number(body.teil) || 1, !!body.voice) : SYSTEM(lang) },
       { role: 'user', content: user }
     ];
   }
