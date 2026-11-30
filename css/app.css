@@ -2864,3 +2864,30 @@ details.trans summary {
 .wphr {
   justify-content: flex-start;
 }
+
+/* speaking box: one frame for record, text and check */
+.aibox .eyebrow {
+  margin-bottom: 8px;
+}
+.aibox .row {
+  margin: 8px 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.aibox textarea {
+  font: inherit;
+  line-height: 1.5;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+.aibox .aibox {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  padding: 12px 0 0;
+  margin: 12px 0 0;
+}

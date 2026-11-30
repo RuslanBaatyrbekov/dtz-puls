@@ -139,8 +139,9 @@ function vSpeakAi(x) {
     esc(t('ai.sayh')) +
     '">' +
     esc(T.said || '') +
-    '</textarea></div>';
-  return h + vAi(x);
+    '</textarea>';
+  /* one box: speak, fix the text, check */
+  return h + vAi(x) + '</div>';
 }
 function vAi(x) {
   var a = T.ai;
@@ -351,8 +352,8 @@ function vDialog(x) {
       : '') +
     '<button class="btn small ghost" data-a="dstart">↺ ' +
     esc(t('ai.dlgnew')) +
-    '</button></div></div>';
-  return h + (T.ai ? vAi(x) : '');
+    '</button></div>';
+  return h + (T.ai ? vAi(x) : '') + '</div>';
 }
 
 /* Hören: three new listening tasks written by the AI for the chosen part */
