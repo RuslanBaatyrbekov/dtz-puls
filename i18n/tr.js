@@ -458,5 +458,7 @@
   'write.toexam': 'Kendi cümlelerinle yeniden yaz (Sınav)',
   'write.toexamt': 'Mektup «Sınav» moduna taşındı. Kendi cümlelerinle yeniden yaz!',
   'write.phrases': 'Hazır ifadeler — eklemek için dokun:',
-  'ai.hnew': 'Yapay zekâdan yeni görevler:'
+  'ai.hnew': 'Yapay zekâdan yeni görevler:',
+  'pic.load': 'Resim yükleniyor…',
+  'pic.retry': 'Resmi tekrar yükle'
 };

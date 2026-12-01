@@ -1179,14 +1179,72 @@ textarea.txt {
     opacity: 1;
   }
 }
-.bild {
-  display: block;
+.bildbox {
+  position: relative;
   width: 100%;
-  height: auto;
+  overflow: hidden;
   border-radius: 8px;
   border: 2px solid var(--ink);
-  background: #fff;
+  background: #d9d6cf center / cover no-repeat;
   box-shadow: 4px 4px 0 var(--line);
+}
+/* blurred preview under the picture until it has loaded */
+.bildbox::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: inherit;
+  filter: blur(10px);
+}
+.bild {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bildbox.ok .bild {
+  opacity: 1;
+}
+.bildload,
+.bildretry {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.bildload {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  animation: bildpulse 1.4s ease-in-out infinite;
+}
+@keyframes bildpulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.bildretry,
+.bildbox.err .bildload,
+.bildbox.ok .bildload {
+  display: none;
+}
+.bildbox.err .bildretry {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bildload {
+    animation: none;
+  }
+  .bild {
+    transition: none;
+  }
 }
 .day.opt {
   opacity: 0.75;

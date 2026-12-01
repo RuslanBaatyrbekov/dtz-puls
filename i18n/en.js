@@ -461,5 +461,7 @@
   'write.toexam': 'Rewrite in your own words (Exam)',
   'write.toexamt': 'The letter is now in “Exam” mode. Rewrite it in your own words!',
   'write.phrases': 'Ready phrases — tap to insert:',
-  'ai.hnew': 'New tasks from AI:'
+  'ai.hnew': 'New tasks from AI:',
+  'pic.load': 'Loading the picture…',
+  'pic.retry': 'Load the picture again'
 };

@@ -470,5 +470,7 @@
   'write.toexam': 'Réécrire avec tes mots (Examen)',
   'write.toexamt': 'La lettre est maintenant en mode « Examen ». Réécris-la avec tes mots !',
   'write.phrases': 'Phrases toutes faites — touche pour insérer :',
-  'ai.hnew': 'Nouveaux exercices de l’IA :'
+  'ai.hnew': 'Nouveaux exercices de l’IA :',
+  'pic.load': 'Chargement de l’image…',
+  'pic.retry': 'Recharger l’image'
 };

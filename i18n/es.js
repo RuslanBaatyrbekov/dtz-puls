@@ -464,5 +464,7 @@
   'write.toexam': 'Reescribir con tus palabras (Examen)',
   'write.toexamt': 'La carta está ahora en modo «Examen». ¡Reescríbela con tus palabras!',
   'write.phrases': 'Frases listas — toca para insertar:',
-  'ai.hnew': 'Tareas nuevas de la IA:'
+  'ai.hnew': 'Tareas nuevas de la IA:',
+  'pic.load': 'Cargando la imagen…',
+  'pic.retry': 'Cargar la imagen otra vez'
 };

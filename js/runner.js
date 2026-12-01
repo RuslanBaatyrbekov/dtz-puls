@@ -548,7 +548,7 @@ function optsHtml(x) {
 }
 function vSpeak(x) {
   var h = '<h2>' + esc(t('speak.teil' + x.teil)) + '</h2>';
-  if (x.img) h += '<img class="bild" src="' + esc(x.img) + '" alt="' + esc(x.alt || '') + '" loading="lazy">';
+  if (x.img) h += picHtml(x);
   else if (x.sc) h += '<div class="scene" aria-hidden="true">' + esc(x.sc) + '</div>';
   h +=
     '<div class="prompt" lang="de" dir="ltr">' +

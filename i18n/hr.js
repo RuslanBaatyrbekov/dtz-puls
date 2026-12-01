@@ -462,5 +462,7 @@
   'write.toexam': 'Prepiši svojim riječima (Ispit)',
   'write.toexamt': 'Pismo je prebačeno u način «Ispit». Prepiši ga svojim riječima!',
   'write.phrases': 'Gotove fraze — dodirni za umetanje:',
-  'ai.hnew': 'Novi zadaci od AI-ja:'
+  'ai.hnew': 'Novi zadaci od AI-ja:',
+  'pic.load': 'Slika se učitava…',
+  'pic.retry': 'Ponovno učitaj sliku'
 };

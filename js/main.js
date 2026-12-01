@@ -247,6 +247,7 @@ var A = {
     render();
   },
   aicheck: aiCheck,
+  picretry: picRetry,
   dstart: dlgStart,
   aihoer: function (el) {
     aiHoeren(el.dataset.v);
